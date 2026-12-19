@@ -830,7 +830,7 @@ Public Function verifdat(Optional dtef As Object, Dtech As Object) As Boolean
     If vrd.ClotFac() Then Return True
   Endif
   If dtmouv Then        'on change la date de mouvement article
-    utils.db.Exec("UPDATE Fiches_Ligbl SET dte_ligbl=&1 WHERE num_ligbl=&2 and typel_ligbl='A'", $dtedoc.G, Me.numbl)
+    utils.db.Exec("UPDATE Fiches_Ligbl" & tab & " SET dte_ligbl=&1 WHERE num_ligbl=&2 and typel_ligbl='A'", $dtedoc.G, Me.numbl)
   Endif
   
 End
@@ -993,6 +993,7 @@ Public Function ecriturecompt() As Boolean
   numerodef = ecr.numerodef
   If choix = ObjFac.facture Then
     rescomp = utils.db.Edit("Fiches_Bl", "numbl=&1", $numbl)
+    If Not rescomp.Available Then rescomp = utils.db.Edit("Fiches_BlM", "numbl=&1", $numbl)
     rescomp!numfac = ecr.numfac
     rescomp!imp = 1
     rescomp!dtefac = $dtedoc.G

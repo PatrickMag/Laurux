@@ -124,7 +124,7 @@ Public Sub calcul(Optional nom As String)     ''On calcul la facture et on fait 
   'Gestion des droits
   Select Case $schoix
     Case "B"
-      reslig1 = Utils.db.Exec("SELECT numlig,codeart,coderegie,nom,qte,volume,Fiches_ligregie.degres,Fiches_regie.type,volumeap,montdr,montss,txtvadr,txtvass,nom,art_design,art_volm,art_deg,art_fam FROM Fiches_ligregie,Fiches_regie,Fiches_Art,Fiches_Bl WHERE numbl=&1 AND num=numfac AND Fiches_regie.code=coderegie AND art_code=codeart", Me.numbl)
+      reslig1 = Utils.db.Exec("SELECT numlig,codeart,coderegie,nom,qte,volume,Fiches_ligregie.degres,Fiches_regie.type,volumeap,montdr,montss,txtvadr,txtvass,nom,art_design,art_volm,art_deg,art_fam FROM Fiches_ligregie,Fiches_regie,Fiches_Art,Fiches_Bl" & Me.tab & " WHERE numbl=&1 AND num=numfac AND Fiches_regie.code=coderegie AND art_code=codeart", Me.numbl)
     Case "F"
       reslig1 = Utils.db.Exec("SELECT numlig,codeart,coderegie,nom,qte,volume,Fiches_ligregie.degres,Fiches_regie.type,volumeap,montdr,montss,txtvadr,txtvass,nom,art_design,art_volm,art_deg,art_fam FROM Fiches_ligregie,Fiches_regie,Fiches_Art WHERE num=&1 AND Fiches_regie.code=coderegie AND art_code=codeart", Me.numfac)
   End Select
@@ -529,9 +529,9 @@ Public Function poid() As String      ''retourne le poid des marchandises
   
   If Me.choix = ObjFac.magasin Or Me.choix = ObjFac.finmois Then Return " "
   If Me.choix <> ObjFac.archive Then
-    res = Utils.db.Exec("SELECT SUM(REPLACE(qte_ligbl,',','.') * art_poids) as poid FROM Fiches_Ligbl,Fiches_Art WHERE num_ligbl=&1 AND art_code=code_ligbl", Me.numbl)
+    res = Utils.db.Exec("SELECT SUM(REPLACE(qte_ligbl,',','.') * art_poids) as poid FROM Fiches_Ligbl" & Me.tab & ",Fiches_Art WHERE num_ligbl=&1 AND art_code=code_ligbl", Me.numbl)
   Else
-    res = Utils.db.Exec("SELECT SUM(REPLACE(qte_ligfac,',','.') * art_poids) as poid FROM Fiches_HistoLigfac,Fiches_Art WHERE num_ligfac=&1 AND art_code=code_ligfac", Me.numfac)
+    res = Utils.db.Exec("SELECT SUM(REPLACE(qte_ligfac,',','.') * art_poids) as poid FROM Fiches_HistoLigfac" & Me.tab & ",Fiches_Art WHERE num_ligfac=&1 AND art_code=code_ligfac", Me.numfac)
   Endif
   
   If Not IsNull(res!poid) Then Return Format(res!poid, "0.00") Else Return "0,00"
@@ -932,7 +932,7 @@ Private Function datebl(num As String) As Boolean
   Dim vrd As VerifDate
   Dim reslbl As Result
    
-  reslbl = Utils.db.Exec("SELECT code_ligbl,dte_ligbl FROM Fiches_Ligbl WHERE num_ligbl=&1", num)
+  reslbl = Utils.db.Exec("SELECT code_ligbl,dte_ligbl FROM Fiches_Ligbl" & Me.tab & " WHERE num_ligbl=&1", num)
   If reslbl.Available Then
     Repeat
       vrd = New Verifdate(reslbl!dte_ligbl)
