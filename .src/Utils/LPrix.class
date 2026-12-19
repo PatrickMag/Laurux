@@ -77,7 +77,7 @@ Public Sub _call(Optional Montant As Variant = 0, Optional Quantite As Variant =
 
   Dim $CLPrix As LPrix
   
-  $CLPrix = New LPrix(Montant, Qte, Arr, Cpt)
+  $CLPrix = New LPrix(Montant, Quantite, Arr, Cpt)
   Return $CLPrix
 
 End
